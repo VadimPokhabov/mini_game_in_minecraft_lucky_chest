@@ -40,3 +40,30 @@ def set_chests(chests:list):
     for chest in chests:
         mc.setBlock(chest, block.CHEST)
 
+
+async def check_for_chest(lucky_chest:tuple):
+    """
+    Checking for a lucky chest
+
+    PS. You need a sword in your hands,
+    be sure to check on the right mouse button
+    :param lucky_chest: tuple
+    :return: True or False
+    """
+    global switch_for_timer
+    start_time = time.time()
+    while time.time() - start_time < time_limit:
+        await asyncio.sleep(0.1)
+        now_time = time.time() - start_time  # for tests
+        print(now_time)  # for tests
+        hits = mc.events.pollBlockHits()
+        for event in hits:
+            h_x, h_y, h_z = event.pos
+            if (h_x, h_y, h_z) == lucky_chest:
+                mc.postToChat("Have you found a lucky chest")
+                switch_for_timer = False
+                return True
+    mc.postToChat("Time's up! Try again.")
+    return False
+
+

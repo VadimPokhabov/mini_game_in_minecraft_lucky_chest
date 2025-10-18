@@ -16,7 +16,7 @@ time_limit = 30
 max_range = 5
 
 
-def create_chests(px:int, pz:int):
+def create_chests(px: int, pz: int):
     """
     Creating random points for chests
     :return random lucky chest
@@ -31,7 +31,7 @@ def create_chests(px:int, pz:int):
     return lucky_chest
 
 
-def set_chests(chests:list):
+def set_chests(chests: list):
     """
     Set all chest
     :param chests: list
@@ -41,7 +41,7 @@ def set_chests(chests:list):
         mc.setBlock(chest, block.CHEST)
 
 
-async def check_for_chest(lucky_chest:tuple):
+async def check_for_chest(lucky_chest: tuple):
     """
     Checking for a lucky chest
 
@@ -66,4 +66,18 @@ async def check_for_chest(lucky_chest:tuple):
     mc.postToChat("Time's up! Try again.")
     return False
 
+
+async def timer(limit: int):
+    """
+    Time timer.
+    Displays information about the elapsed time in the minecraft chat.
+    :param limit: int
+    :return: None
+    """
+    global switch_for_timer
+    for time_message in range(1, limit + 1):
+        mc.postToChat(time_message)
+        await asyncio.sleep(1)
+        if not switch_for_timer:
+            break
 

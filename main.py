@@ -97,13 +97,18 @@ async def main():
     Main for start
     :return:None
     """
-    global time_limit
+    global time_limit, chests
     mc.postToChat(f"Find a lucky chest in {time_limit} seconds")
     lucky_chest = create_chests(px,pz)
+    set_chests(chests)
     game_win = asyncio.create_task(check_for_chest(lucky_chest))
     timer_ = asyncio.create_task(timer(time_limit))
+
 
     await game_win
     await timer_
 
 
+if __name__ == "__main__":
+    asyncio.run(main())
+    clear_chests(chests)

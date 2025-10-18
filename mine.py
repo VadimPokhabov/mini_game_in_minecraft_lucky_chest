@@ -90,3 +90,20 @@ async def timer(limit: int):
         await asyncio.sleep(1)
         if not switch_for_timer:
             break
+
+
+async def main():
+    """
+    Main for start
+    :return:None
+    """
+    global time_limit
+    mc.postToChat(f"Find a lucky chest in {time_limit} seconds")
+    lucky_chest = create_chests(px,pz)
+    game_win = asyncio.create_task(check_for_chest(lucky_chest))
+    timer_ = asyncio.create_task(timer(time_limit))
+
+    await game_win
+    await timer_
+
+

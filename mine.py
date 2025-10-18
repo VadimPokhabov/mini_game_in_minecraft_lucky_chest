@@ -6,7 +6,7 @@ from mcpi.minecraft import Minecraft
 
 # init
 mc = Minecraft.create()
-px,py,pz = mc.player.getTilePos()
+px, py, pz = mc.player.getTilePos()
 
 chests = []
 switch_for_timer = True
@@ -16,3 +16,12 @@ time_limit = 30
 max_range = 5
 
 
+def create_chests(px, pz):
+    while len(chests) < num_chests:
+        x = px + random.randint(-max_range, max_range)
+        z = pz + random.randint(-max_range, max_range)
+        y = mc.getHeight(x, z)
+        if (x, y, z) not in chests:
+            chests.append((x, y, z))
+    lucky_chest = random.choice(chests)
+    return lucky_chest

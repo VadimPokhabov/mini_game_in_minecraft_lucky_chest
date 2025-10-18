@@ -16,7 +16,11 @@ time_limit = 30
 max_range = 5
 
 
-def create_chests(px, pz):
+def create_chests(px:int, pz:int):
+    """
+    Creating random points for chests
+    :return random lucky chest
+    """
     while len(chests) < num_chests:
         x = px + random.randint(-max_range, max_range)
         z = pz + random.randint(-max_range, max_range)
@@ -27,7 +31,12 @@ def create_chests(px, pz):
     return lucky_chest
 
 
-def set_chests(chests):
+def set_chests(chests:list):
+    """
+    Set all chest
+    :param chests: list
+    :return: None
+    """
     for chest in chests:
         mc.setBlock(chest, block.CHEST)
 

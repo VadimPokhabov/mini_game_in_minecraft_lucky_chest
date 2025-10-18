@@ -41,6 +41,16 @@ def set_chests(chests: list):
         mc.setBlock(chest, block.CHEST)
 
 
+def clear_chests(chests: list):
+    """
+    Clear all chests
+    :param chests: list
+    :return: None
+    """
+    for chest in chests:
+        mc.setBlock(chest, block.AIR)
+
+
 async def check_for_chest(lucky_chest: tuple):
     """
     Checking for a lucky chest
@@ -80,4 +90,3 @@ async def timer(limit: int):
         await asyncio.sleep(1)
         if not switch_for_timer:
             break
-

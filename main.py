@@ -103,8 +103,6 @@ async def main():
     set_chests(chests)
     game_win = asyncio.create_task(check_for_chest(lucky_chest))
     timer_ = asyncio.create_task(timer(time_limit))
-
-
     await game_win
     await timer_
 

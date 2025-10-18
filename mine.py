@@ -25,3 +25,9 @@ def create_chests(px, pz):
             chests.append((x, y, z))
     lucky_chest = random.choice(chests)
     return lucky_chest
+
+
+def set_chests(chests):
+    for chest in chests:
+        mc.setBlock(chest, block.CHEST)
+
